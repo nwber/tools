@@ -21,19 +21,21 @@ export const GRAPH_AXES = {
   size: { label: "Size (GiB)", unit: "GiB" },
 };
 
-/** One stable line color per volume type, so curves keep their identity. */
+/** One stable line color per volume type, so curves keep their identity.
+ *  Tailwind *-400 shades: bright enough for the dark neutral theme (the
+ *  old *-600s were tuned for a light page). */
 const TYPE_COLORS = {
-  gp2: "#64748b",
-  gp3: "#2563eb",
-  io1: "#dc2626",
-  io2: "#f97316",
-  st1: "#16a34a",
-  sc1: "#7c3aed",
-  standard: "#b45309",
+  gp2: "#94a3b8",
+  gp3: "#60a5fa",
+  io1: "#f87171",
+  io2: "#fb923c",
+  st1: "#4ade80",
+  sc1: "#a78bfa",
+  standard: "#d4a853",
 };
 
 /** Fallback cycle for types not in TYPE_COLORS. */
-const COLOR_CYCLE = ["#0d9488", "#be185d", "#4f46e5", "#65a30d", "#0284c7", "#7c2d12", "#334155"];
+const COLOR_CYCLE = ["#2dd4bf", "#f472b6", "#818cf8", "#a3e635", "#38bdf8", "#c2753d", "#94a3b8"];
 
 const WIDTH = 860;
 const HEIGHT = 340;
@@ -186,20 +188,22 @@ export function renderCostChart(container, model) {
 
   yTicks.forEach((v) => {
     const y = py(v).toFixed(1);
+    // Grid/label colors follow the vendored warcraftcn-ui neutral theme
+    // (muted stone lines, muted-gold labels — see /warcraftcn/wc.css).
     svg += `<line x1="${PAD.left}" y1="${y}" x2="${PAD.left + PLOT_W}" y2="${y}"` +
-      ` stroke="${v === 0 ? "#b9c2cc" : "#edf1f5"}"/>`;
-    svg += `<text x="${PAD.left - 8}" y="${py(v) + 4}" text-anchor="end" font-size="11" fill="#6d7f97">${yfmt(v)}</text>`;
+      ` stroke="${v === 0 ? "#5a4a2e" : "#302a1e"}"/>`;
+    svg += `<text x="${PAD.left - 8}" y="${py(v) + 4}" text-anchor="end" font-size="11" fill="#8f7f60">${yfmt(v)}</text>`;
   });
   xTicks.forEach((v) => {
     const x = px(v).toFixed(1);
-    svg += `<line x1="${x}" y1="${PAD.top}" x2="${x}" y2="${PAD.top + PLOT_H}" stroke="#edf1f5"/>`;
-    svg += `<text x="${x}" y="${PAD.top + PLOT_H + 18}" text-anchor="middle" font-size="11" fill="#6d7f97">${xfmt(v)}</text>`;
+    svg += `<line x1="${x}" y1="${PAD.top}" x2="${x}" y2="${PAD.top + PLOT_H}" stroke="#302a1e"/>`;
+    svg += `<text x="${x}" y="${PAD.top + PLOT_H + 18}" text-anchor="middle" font-size="11" fill="#8f7f60">${xfmt(v)}</text>`;
   });
 
   svg +=
     `<text transform="rotate(-90 ${PAD.left - 46} ${PAD.top + PLOT_H / 2})"` +
-    ` x="${PAD.left - 46}" y="${PAD.top + PLOT_H / 2}" text-anchor="middle" font-size="12" fill="#52606d">USD / month${scale === "log" ? " (log)" : ""}</text>`;
-  svg += `<text x="${PAD.left + PLOT_W / 2}" y="${HEIGHT - 8}" text-anchor="middle" font-size="12" fill="#52606d">${axisName}</text>`;
+    ` x="${PAD.left - 46}" y="${PAD.top + PLOT_H / 2}" text-anchor="middle" font-size="12" fill="#8f7f60">USD / month${scale === "log" ? " (log)" : ""}</text>`;
+  svg += `<text x="${PAD.left + PLOT_W / 2}" y="${HEIGHT - 8}" text-anchor="middle" font-size="12" fill="#8f7f60">${axisName}</text>`;
 
   // One polyline per volume type; <title> gives the curve's end cost on hover.
   model.series.forEach((s, i) => {

@@ -4,63 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AWS Region Latency</title>
+    <link rel="stylesheet" href="/warcraftcn/warcraft.css" />
+    <link rel="stylesheet" href="/warcraftcn/wc.css" />
     <style>
       body {
-        font-family:
-          system-ui,
-          -apple-system,
-          sans-serif;
         max-width: 860px;
         margin: 0 auto;
         padding: 20px;
-        line-height: 1.6;
-        color: #1f2933;
-      }
-      h1 {
-        color: #333;
-        border-bottom: 2px solid #e9ecef;
-        padding-bottom: 10px;
-      }
-      .home {
-        display: inline-block;
-        margin: 0 0 4px -8px;
-        padding: 8px;
-        color: #52606d;
-        line-height: 0;
-      }
-      .home:hover {
-        color: #007bff;
-      }
-      .home svg {
-        width: 22px;
-        height: 22px;
-        fill: currentColor;
-      }
-      button {
-        background: #007bff;
-        color: white;
-        padding: 12px 28px;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
-        font: inherit;
-        font-weight: 600;
-      }
-      button:hover:not(:disabled) {
-        background: #0056b3;
-      }
-      button:disabled {
-        opacity: 0.5;
-        cursor: default;
-      }
-      select {
-        font: inherit;
-        padding: 4px 8px;
-      }
-      .client {
-        color: #52606d;
-        font-size: 0.9rem;
-        margin: 8px 0 16px;
       }
       .controls {
         display: flex;
@@ -70,8 +20,9 @@
         margin: 16px 0;
       }
       fieldset {
-        border: 1px solid #e3e8ee;
+        border: 1px solid var(--wc-border);
         border-radius: 6px;
+        background: hsl(35 14% 9% / 0.7);
         padding: 8px 12px;
         margin: 0;
         display: flex;
@@ -79,48 +30,39 @@
         gap: 4px 14px;
       }
       legend {
-        color: #52606d;
+        font-family: "Cinzel", serif;
+        color: var(--wc-muted);
         font-size: 0.85rem;
+        letter-spacing: 0.5px;
         padding: 0 4px;
       }
-      fieldset label {
-        font-size: 0.9rem;
-        white-space: nowrap;
+      .controls > label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "Cinzel", serif;
+        font-size: 0.85rem;
+        color: var(--wc-text);
+      }
+      .controls select {
+        width: auto;
       }
       .progress {
-        color: #52606d;
+        color: var(--wc-muted);
         font-size: 0.9rem;
         min-height: 1.4em;
       }
       .summary {
         margin: 8px 0 14px;
-        font-weight: 600;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-variant-numeric: tabular-nums;
-      }
-      th,
-      td {
-        text-align: left;
-        padding: 6px 10px;
-        border-bottom: 1px solid #eef2f7;
-      }
-      th {
-        color: #52606d;
-        font-size: 0.8rem;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
-      tbody tr:nth-child(even) {
-        background: #fafbfc;
+        font-family: "Cinzel", serif;
+        color: var(--wc-gold-text);
+        font-weight: 500;
       }
       td.region .name {
         font-weight: 600;
       }
       td.region .code {
-        color: #6d7f97;
+        color: var(--wc-muted);
         font-size: 0.8rem;
         margin-left: 6px;
       }
@@ -132,40 +74,26 @@
       .lat-flex .bar {
         flex: 1;
         max-width: 180px;
-        height: 6px;
-        background: #eef2f7;
-        border-radius: 3px;
-        overflow: hidden;
-      }
-      .lat-flex .bar-fill {
-        height: 100%;
-        width: 0;
-        background: #007bff;
-        transition: width 0.2s;
+        margin-top: 0;
       }
       .lat-flex .val {
         font-weight: 600;
         min-width: 5.5em;
       }
       td.num {
-        color: #52606d;
+        color: var(--wc-muted);
       }
       td.state {
         font-size: 0.85rem;
-        color: #6d7f97;
+        color: var(--wc-muted);
       }
       tr[data-state="done"] td.state {
-        color: #28a745;
+        color: #6ee7a0;
       }
       tr[data-state="timeout"] td.state,
       tr[data-state="error"] td.state,
       tr[data-state="unreachable"] td.state {
-        color: #dc3545;
-      }
-      .footnote {
-        color: #6d7f97;
-        font-size: 0.8rem;
-        margin-top: 2rem;
+        color: #fca5a5;
       }
       /* Reflow the results table into cards so the page never scrolls
          horizontally on phones. Desktop layout is untouched. */
@@ -183,7 +111,8 @@
           background: none;
         }
         #results tr {
-          border: 1px solid #e3e8ee;
+          border: 1px solid var(--wc-border);
+          background: hsl(35 14% 9% / 0.7);
           border-radius: 6px;
           padding: 10px 12px;
           margin-bottom: 10px;
@@ -204,7 +133,7 @@
         }
         #results td[data-label]::before {
           content: attr(data-label);
-          color: #6d7f97;
+          color: var(--wc-muted);
           font-size: 0.85rem;
         }
         #results .lat-flex {
@@ -223,8 +152,8 @@
     </style>
     <script src="/analytics.js" defer></script>
   </head>
-  <body>
-    <a class="home" href="/" aria-label="Toolbox home" title="Toolbox home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg></a>
+  <body class="wc-page wc-human-cursor">
+    <a class="wc-home" href="/" aria-label="Toolbox home" title="Toolbox home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg></a>
     <h1>AWS Region Latency</h1>
     <p>
       Measures HTTPS round-trip time from this browser to each AWS region's
@@ -238,13 +167,13 @@
       <fieldset id="groups"><legend>Regions</legend></fieldset>
       <label>
         Probes per region
-        <select id="samples">
+        <select id="samples" class="wc-select">
           <option value="5">5</option>
           <option value="7">7</option>
           <option value="12">12</option>
         </select>
       </label>
-      <button id="run">Run test</button>
+      <button id="run" class="wc-btn">Run test</button>
     </div>
 
     <div class="progress" id="progress"></div>

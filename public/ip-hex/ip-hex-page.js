@@ -101,6 +101,7 @@ function buildRow(label, value) {
   copyCell.className = "copy";
   const button = document.createElement("button");
   button.type = "button";
+  button.className = "wc-btn-sm"; // warcraftcn small-button recipe (wc.css)
   button.textContent = "copy";
   button.setAttribute("aria-label", `copy ${label}`);
   button.addEventListener("click", () => copy(value, button));
@@ -154,6 +155,7 @@ function render() {
 for (const example of EXAMPLES) {
   const button = document.createElement("button");
   button.type = "button";
+  button.className = "wc-btn-sm"; // warcraftcn small-button recipe (wc.css)
   button.textContent = example;
   button.addEventListener("click", () => {
     input.value = example;
