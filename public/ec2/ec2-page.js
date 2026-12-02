@@ -66,18 +66,20 @@ function renderChart(result) {
   const y = (bucket) => height - pad - (bucket / maxCredits) * (height - pad * 2);
   const points = result.timeline.map((t) => `${x(t.day).toFixed(1)},${y(t.bucket).toFixed(1)}`);
   const depletion = result.credits.timeToDepletionDay;
+  // Chart colors follow the vendored warcraftcn-ui neutral theme
+  // (gold line, muted stone labels — see /warcraftcn/wc.css).
   let svg = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="CPU credit balance per day">`;
-  svg += `<line x1="${pad}" y1="${y(0)}" x2="${width - pad}" y2="${y(0)}" stroke="#c8d0da"/>`;
-  svg += `<line x1="${pad}" y1="${y(maxCredits)}" x2="${width - pad}" y2="${y(maxCredits)}" stroke="#c8d0da" stroke-dasharray="4 4"/>`;
-  svg += `<text x="${pad - 6}" y="${y(0) + 4}" text-anchor="end" font-size="11" fill="#6d7f97">0</text>`;
-  svg += `<text x="${pad - 6}" y="${y(maxCredits) + 4}" text-anchor="end" font-size="11" fill="#6d7f97">${maxCredits}</text>`;
-  svg += `<polyline fill="none" stroke="#007bff" stroke-width="2" points="${points.join(" ")}"/>`;
+  svg += `<line x1="${pad}" y1="${y(0)}" x2="${width - pad}" y2="${y(0)}" stroke="#5a4a2e"/>`;
+  svg += `<line x1="${pad}" y1="${y(maxCredits)}" x2="${width - pad}" y2="${y(maxCredits)}" stroke="#5a4a2e" stroke-dasharray="4 4"/>`;
+  svg += `<text x="${pad - 6}" y="${y(0) + 4}" text-anchor="end" font-size="11" fill="#8f7f60">0</text>`;
+  svg += `<text x="${pad - 6}" y="${y(maxCredits) + 4}" text-anchor="end" font-size="11" fill="#8f7f60">${maxCredits}</text>`;
+  svg += `<polyline fill="none" stroke="#e8c268" stroke-width="2" points="${points.join(" ")}"/>`;
   if (depletion !== null) {
-    svg += `<line x1="${x(depletion)}" y1="${pad - 12}" x2="${x(depletion)}" y2="${height - pad}" stroke="#dc3545" stroke-width="1.5" stroke-dasharray="4 3"/>`;
-    svg += `<text x="${x(depletion) + 4}" y="${pad - 14}" font-size="11" fill="#dc3545">credits depleted (day ${depletion})</text>`;
+    svg += `<line x1="${x(depletion)}" y1="${pad - 12}" x2="${x(depletion)}" y2="${height - pad}" stroke="#e5484d" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    svg += `<text x="${x(depletion) + 4}" y="${pad - 14}" font-size="11" fill="#e5484d">credits depleted (day ${depletion})</text>`;
   }
-  svg += `<text x="${pad}" y="${height - 8}" font-size="11" fill="#6d7f97">credit balance after day 1</text>`;
-  svg += `<text x="${width - pad}" y="${height - 8}" text-anchor="end" font-size="11" fill="#6d7f97">after day ${days}</text>`;
+  svg += `<text x="${pad}" y="${height - 8}" font-size="11" fill="#8f7f60">credit balance after day 1</text>`;
+  svg += `<text x="${width - pad}" y="${height - 8}" text-anchor="end" font-size="11" fill="#8f7f60">after day ${days}</text>`;
   svg += `</svg>`;
   $("chart").innerHTML = svg;
 }

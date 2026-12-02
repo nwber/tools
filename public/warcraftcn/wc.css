@@ -1,0 +1,586 @@
+/*
+ * wc.css — the warcraftcn-ui components as plain CSS for this site's
+ * no-build static pages.
+ *
+ * warcraftcn-ui (https://github.com/TheOrcDev/warcraftcn-ui) ships as
+ * copy-paste React/Tailwind components: thin wrappers whose visual identity
+ * is the shared stylesheet (warcraft.css, vendored here) plus a composed
+ * Tailwind class list per component. This file is that composition written
+ * out as ordinary CSS, so the pages get the exact same components without a
+ * bundler. Theming is "neutral": the default (non-faction) gold/amber
+ * variants, as documented per component upstream.
+ *
+ * Upstream recipes, for reference when re-vendoring:
+ *   button.tsx      -> .wc-btn / .wc-btn-sm     (border-5, slice 16 fill)
+ *   input.tsx      -> .wc-input                (border-6, slice 16 fill)
+ *   textarea.tsx   -> .wc-textarea             (border-6, slice 16 fill)
+ *   card.tsx       -> .wc-card / .wc-card-sm   (border-24/16, slice 24/16 fill)
+ *   dropdown-menu  -> .wc-menu                 (border-12, slice 12 fill)
+ *   label.tsx      -> .wc-label (+ -muted)
+ *   badge.tsx      -> .wc-badge                (frame border, slice 16 fill)
+ *   cursor.tsx     -> wc-human-cursor body class (faction cursors in warcraft.css)
+ *   skeleton.tsx   -> .wc-skeleton             (in warcraft.css)
+ *
+ * The native <select> has no upstream component (the library's dropdown-menu
+ * is a radix React menu); .wc-select applies the input recipe to it.
+ *
+ * The last section styles the class names the *-page.js scripts already
+ * emit (warning, card, bar, ...) with the same recipes — kept as-is so the
+ * page JS needs no markup changes beyond its two hardcoded-color fixes.
+ */
+
+/* --------------------------------------------
+   Page chrome — neutral (default faction) theme
+   -------------------------------------------- */
+
+.wc-page {
+  /* neutral stone palette, sampled from the library's own gradients
+     (skeleton base / tooltip background) and Tailwind ambers used across
+     its components: amber-400 #fbbf24 (glow), amber-200 #fde68a (label),
+     amber-100 #fef3c7 (body on dark). */
+  --wc-bg: hsl(35 16% 7%);
+  --wc-bg-raised: hsl(35 14% 12%);
+  --wc-border: hsl(35 18% 22%);
+  --wc-text: #d8c9a8;
+  --wc-muted: #8f7f60;
+  --wc-gold: #fbbf24;
+  --wc-gold-text: #fde68a;
+  --wc-gold-soft: #d9b45c;
+  --wc-danger: #e5484d;
+
+  color-scheme: dark;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(60rem 30rem at 50% -12%, hsl(35 14% 13% / 0.9), transparent 70%),
+    var(--wc-bg);
+  color: var(--wc-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+/* The gauntlet: the WC3 human-faction cursor (assets/cursors/human.cur),
+   applied site-wide like the upstream Cursor component does. Swap the
+   faction class for orc/elf/undead hands. */
+.wc-page.wc-human-cursor,
+.wc-page.wc-human-cursor * {
+  cursor: url("/warcraftcn/assets/cursors/human.cur"), auto;
+}
+
+.wc-page h1,
+.wc-page h2,
+.wc-page h3 {
+  font-family: "Cinzel", serif;
+  letter-spacing: 0.5px;
+  color: var(--wc-gold-text);
+  text-shadow: 0 0 8px hsl(45 96% 62% / 0.25);
+}
+
+.wc-page h1 {
+  font-size: 1.6rem;
+  margin: 0 0 0.6rem;
+}
+
+.wc-page h2 {
+  font-size: 1.1rem;
+  margin: 2rem 0 0.5rem;
+}
+
+.wc-page h3 {
+  font-size: 0.95rem;
+  margin: 1rem 0 0.25rem;
+}
+
+.wc-page a {
+  color: var(--wc-gold-soft);
+}
+
+.wc-page a:hover {
+  color: var(--wc-gold-text);
+  text-shadow: 0 0 6px hsl(45 96% 62% / 0.4);
+}
+
+.wc-page code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--wc-gold-text);
+}
+
+.wc-muted {
+  color: var(--wc-muted);
+  font-size: 0.85rem;
+}
+
+/* Home icon link, top-left of every tool page */
+.wc-home {
+  display: inline-block;
+  margin: 0 0 4px -8px;
+  padding: 8px;
+  line-height: 0;
+}
+
+.wc-home:hover {
+  filter: brightness(1.4) drop-shadow(0 0 4px hsl(45 96% 62% / 0.6));
+}
+
+.wc-home svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--wc-muted);
+}
+
+.wc-home:hover svg {
+  fill: var(--wc-gold-text);
+}
+
+/* --------------------------------------------
+   Button (button.tsx, default variant)
+   -------------------------------------------- */
+
+.wc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: "Cinzel", serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  color: #fff;
+  padding: 1rem 1.25rem;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border: 5px solid;
+  border-image: url("/warcraftcn/assets/button-bg.webp") 16 fill / 5px stretch;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.wc-btn:hover {
+  filter: brightness(1.1);
+}
+
+.wc-btn:active {
+  transform: scale(0.95);
+  filter: brightness(0.75);
+  box-shadow: inset 0 2px 6px hsl(0 0% 0% / 0.5);
+}
+
+.wc-btn:focus-visible {
+  box-shadow: 0 0 0 3px hsl(45 100% 60% / 0.4);
+}
+
+.wc-btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Compact button — the small-frame recipe (button-bg-sm.webp is the
+   upstream asset behind the sm frame classes). Used for chips, copy
+   buttons, and toggles. */
+.wc-btn-sm {
+  font-size: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border-width: 4px;
+  border-image: url("/warcraftcn/assets/button-bg-sm.webp") 16 fill / 4px stretch;
+  color: var(--wc-gold-text);
+}
+
+/* Active toggle state (pagination's isActive / ip-hex reading toggle):
+   amber text with the gold glow, per pagination.tsx. */
+.wc-btn-sm.active {
+  color: var(--wc-gold-text);
+  text-shadow: 0 0 8px hsl(45 96% 62% / 0.6);
+  filter: brightness(1.1);
+}
+
+/* --------------------------------------------
+   Input (input.tsx), Textarea, and select
+   -------------------------------------------- */
+
+.wc-input,
+.wc-textarea,
+.wc-select {
+  font-family: "Cinzel", serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  color: var(--wc-text);
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  background-color: transparent;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border: 6px solid;
+  border-image: url("/warcraftcn/assets/input-frame.webp") 16 fill / 6px stretch;
+  outline: none;
+  transition: box-shadow 0.15s ease;
+}
+
+.wc-textarea {
+  border-image: url("/warcraftcn/assets/textarea-bg.webp") 16 fill / 6px stretch;
+  min-height: 6rem;
+  resize: vertical;
+}
+
+/* Native select framed like the input (no upstream component); the popup
+   list stays native. The caret keeps it discoverable. */
+.wc-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d9b45c' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  padding-right: 2rem;
+}
+
+.wc-select option {
+  background: hsl(35 14% 10%);
+  color: var(--wc-text);
+}
+
+.wc-input:focus-visible,
+.wc-textarea:focus-visible,
+.wc-select:focus-visible {
+  box-shadow: 0 0 0 3px hsl(45 100% 60% / 0.35);
+}
+
+.wc-input:disabled,
+.wc-textarea:disabled,
+.wc-select:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.wc-input::placeholder,
+.wc-textarea::placeholder {
+  color: var(--wc-muted);
+}
+
+/* --------------------------------------------
+   Label (label.tsx, default variant)
+   -------------------------------------------- */
+
+.wc-label {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+  color: var(--wc-gold-text);
+  text-shadow: 0 0 6px hsl(45 96% 62% / 0.25);
+  margin-bottom: 5px;
+}
+
+.wc-label-muted {
+  color: var(--wc-muted);
+  text-shadow: none;
+}
+
+/* --------------------------------------------
+   Card (card.tsx) and stat cards
+   -------------------------------------------- */
+
+.wc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-family: "Cinzel", serif;
+  font-size: 0.875rem;
+  color: var(--wc-text);
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 24px solid;
+  border-image: url("/warcraftcn/assets/card-bg.webp") 24 fill / 24px stretch;
+}
+
+/* Small card (data-size=sm upstream): thinner frame, for stat panels
+   and result rows. */
+.wc-card-sm {
+  border-width: 16px;
+  border-image-slice: 16 fill;
+  border-image-width: 16px;
+  padding: 0.75rem 1rem;
+}
+
+/* --------------------------------------------
+   Badge (badge.tsx, default variant)
+   -------------------------------------------- */
+
+.wc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--wc-gold-text);
+  text-shadow: 0 0 8px hsl(45 96% 62% / 0.4);
+  padding: 0.25rem 0.75rem;
+  border: 3px solid;
+  border-image: url("/warcraftcn/assets/button-bg-with-frame.webp") 16 fill / 3px stretch;
+}
+
+/* --------------------------------------------
+   Dropdown menu (dropdown-menu.tsx) — used as the
+   volume-type picker panel on /ebs/
+   -------------------------------------------- */
+
+.wc-menu {
+  background: linear-gradient(180deg, hsl(35 14% 10%) 0%, hsl(35 12% 7%) 100%);
+  border: 12px solid;
+  border-image: url("/warcraftcn/assets/dropdown-menu-bg.webp") 12 fill / 12px stretch;
+  box-shadow: 0 8px 24px hsl(0 0% 0% / 0.6);
+}
+
+.wc-menu-option {
+  font-family: "Cinzel", serif;
+  font-size: 0.875rem;
+  color: hsl(45 30% 80% / 0.7);
+  padding: 8px 12px;
+  border-bottom: 1px solid hsl(35 15% 16%);
+}
+
+.wc-menu-option:hover {
+  background: hsl(35 20% 16% / 0.6);
+  color: var(--wc-gold-text);
+}
+
+/* Selected option: amber-400 check glyph, per dropdown-menu.tsx */
+.wc-menu-option.selected {
+  color: var(--wc-gold-text);
+  background: hsl(45 60% 20% / 0.25);
+}
+
+.wc-menu-option.selected::after {
+  content: "✓";
+  float: right;
+  color: var(--wc-gold);
+  text-shadow: 0 0 6px hsl(45 96% 62% / 0.6);
+}
+
+/* --------------------------------------------
+   Tables (neutral parchment on dark stone)
+   -------------------------------------------- */
+
+.wc-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wc-page th,
+.wc-page td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid hsl(35 15% 18% / 0.8);
+  vertical-align: baseline;
+}
+
+.wc-page thead th {
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wc-muted);
+}
+
+.wc-page tbody tr:nth-child(even) {
+  background: hsl(35 12% 10% / 0.45);
+}
+
+/* Sortable headers (the EBS results table) */
+.wc-page th.sortable {
+  cursor: pointer;
+}
+
+.wc-page th.sortable:hover {
+  color: var(--wc-gold-text);
+}
+
+.wc-page td.num,
+.wc-page td.value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.wc-page td.num {
+  text-align: right;
+}
+
+.wc-page td.value {
+  overflow-wrap: anywhere;
+}
+
+/* Row dimmed for excluded entries (the EBS page's old inline
+   opacity/background). */
+.wc-page tr.wc-dim {
+  opacity: 0.5;
+  background: hsl(35 12% 9% / 0.6);
+}
+
+/* --------------------------------------------
+   Warnings, errors
+   -------------------------------------------- */
+
+/* Styled on .warning (not a wc- name) because the ec2/s3 page scripts
+   render their error/note callouts with class="warning". */
+.wc-page .warning {
+  color: var(--wc-gold-text);
+  background: hsl(45 40% 12% / 0.5);
+  border: 1px solid hsl(45 60% 35%);
+  box-shadow: inset 0 0 8px hsl(45 50% 25% / 0.12);
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+
+.wc-page .error,
+.wc-page td.error {
+  color: #fca5a5;
+  text-shadow: 0 0 8px hsl(0 70% 60% / 0.35);
+  font-weight: 700;
+}
+
+/* --------------------------------------------
+   Checkbox (checkbox.tsx, default/neutral variant) on native inputs
+   -------------------------------------------- */
+
+/* Upstream draws 48px fantasy checkboxes via background webp + radix
+   data-state; the same look works on native checkboxes with :checked,
+   keeping full keyboard/semantics. .wc-checkbox-sm (24px) fits inline
+   forms like the latency page's group picker. */
+.wc-page input[type="checkbox"].wc-checkbox {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  background-image: url("/warcraftcn/assets/checkbox-default.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease;
+}
+
+.wc-page input[type="checkbox"].wc-checkbox:checked {
+  background-image: url("/warcraftcn/assets/checkbox-default-checked.webp");
+}
+
+.wc-page input[type="checkbox"].wc-checkbox:focus-visible {
+  outline: none;
+  border-color: hsl(45 100% 60%);
+  box-shadow: 0 0 0 3px hsl(45 100% 60% / 0.4);
+}
+
+.wc-page input[type="checkbox"].wc-checkbox:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wc-checkbox-sm {
+  width: 24px;
+  height: 24px;
+}
+
+.wc-page label.wc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Cinzel", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  color: var(--wc-text);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------
+   Class names emitted by the *-page.js scripts
+   (kept as-is so the page JS needs no markup
+   changes; recipes as above)
+   -------------------------------------------- */
+
+/* footnote — every tool page's closing model notes */
+.wc-page .footnote {
+  color: var(--wc-muted);
+  font-size: 0.8rem;
+  margin-top: 2rem;
+}
+
+/* client — the /ip.json info line on speedtest + aws-latency */
+.wc-page .client {
+  color: var(--wc-muted);
+  font-size: 0.9rem;
+  margin: 8px 0 16px;
+}
+
+/* stat cards — the ec2 + s3 result cards (card/card-label/card-value/
+   card-sub, rendered by both page scripts) */
+.wc-page .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.wc-page .cards .card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 16px solid;
+  border-image: url("/warcraftcn/assets/card-bg.webp") 16 fill / 16px stretch;
+  padding: 0.6rem 0.9rem 0.8rem;
+}
+
+.wc-page .card .card-label {
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  color: var(--wc-muted);
+}
+
+.wc-page .card .card-value {
+  font-family: "Cinzel", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--wc-gold-text);
+  text-shadow: 0 0 8px hsl(45 96% 62% / 0.3);
+}
+
+.wc-page .card .card-sub {
+  font-size: 0.75rem;
+  color: var(--wc-muted);
+}
+
+/* progress bars — speedtest (.bar > div) and aws-latency (.bar-fill) */
+.wc-page .bar {
+  height: 6px;
+  background: hsl(35 12% 14%);
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px hsl(0 0% 0% / 0.6);
+}
+
+.wc-page .bar > div,
+.wc-page .bar-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, hsl(38 90% 45%), hsl(48 100% 60%));
+  box-shadow: 0 0 6px hsl(45 100% 55% / 0.5);
+  transition: width 0.2s ease;
+}
