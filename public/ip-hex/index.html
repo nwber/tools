@@ -4,57 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IP &harr; Hex Converter</title>
+    <link rel="stylesheet" href="/warcraftcn/warcraft.css" />
+    <link rel="stylesheet" href="/warcraftcn/wc.css" />
     <style>
       body {
-        font-family:
-          system-ui,
-          -apple-system,
-          sans-serif;
         max-width: 720px;
         margin: 0 auto;
         padding: 20px;
-        line-height: 1.6;
-        color: #1f2933;
       }
-      h1 {
-        color: #333;
-        border-bottom: 2px solid #e9ecef;
-        padding-bottom: 10px;
-      }
-      .home {
-        display: inline-block;
-        margin: 0 0 4px -8px;
-        padding: 8px;
-        color: #52606d;
-        line-height: 0;
-      }
-      .home:hover {
-        color: #007bff;
-      }
-      .home svg {
-        width: 22px;
-        height: 22px;
-        fill: currentColor;
-      }
-      label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: 500;
-        font-size: 0.9rem;
-      }
-      input[type="text"] {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 10px 12px;
-        border: 1px solid #ddd;
-        border-radius: 4px;
+      /* Addresses and hex read best in a mono face, even on the fantasy
+         frame — the frame is the component, the face is readability. */
+      #input {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 1.05rem;
-      }
-      input[type="text"]:focus {
-        outline: 2px solid #007bff;
-        outline-offset: 0;
-        border-color: #007bff;
+        letter-spacing: 0;
       }
       .examples {
         display: flex;
@@ -63,35 +26,27 @@
         align-items: baseline;
         margin: 10px 0 4px;
         font-size: 0.85rem;
-        color: #6d7f97;
+        color: var(--wc-muted);
       }
-      .examples button {
-        font: inherit;
+      .examples .wc-btn-sm {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        padding: 3px 9px;
-        border: 1px solid #e3e8ee;
-        border-radius: 999px;
-        background: #f8fafc;
-        color: #3e4c59;
-        cursor: pointer;
+        font-size: 0.7rem;
+        padding: 0.35rem 0.7rem;
+        border-width: 3px;
+        border-image: url("/warcraftcn/assets/button-bg-sm.webp") 16 fill / 3px stretch;
       }
-      .examples button:hover {
-        border-color: #007bff;
-        color: #0056b3;
-      }
-      .error {
-        color: #b91c1c;
+      #error {
         font-size: 0.9rem;
         min-height: 1.5em;
         margin-top: 10px;
       }
       .hint {
-        color: #6d7f97;
+        color: var(--wc-muted);
         font-size: 0.9rem;
         margin-top: 10px;
       }
       .detected {
-        color: #52606d;
+        color: var(--wc-muted);
         font-size: 0.85rem;
         margin: 16px 0 4px;
       }
@@ -102,74 +57,34 @@
         gap: 6px;
         margin: 0 0 8px;
         font-size: 0.85rem;
-        color: #6d7f97;
+        color: var(--wc-muted);
       }
       /* `hidden` must beat the display rule above. */
       .reading[hidden] {
         display: none;
       }
-      .reading button {
-        font: inherit;
-        font-size: 0.8rem;
-        padding: 2px 10px;
-        border: 1px solid #e3e8ee;
-        border-radius: 999px;
-        background: #f8fafc;
-        color: #3e4c59;
-        cursor: pointer;
-      }
-      .reading button.active {
-        background: #007bff;
-        border-color: #007bff;
-        color: white;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-      }
-      th,
-      td {
-        text-align: left;
-        padding: 7px 10px;
-        border-bottom: 1px solid #eef2f7;
-        vertical-align: baseline;
+      .reading .wc-btn-sm {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.8rem;
+        border-width: 3px;
+        border-image: url("/warcraftcn/assets/button-bg-sm.webp") 16 fill / 3px stretch;
       }
       th[scope="row"] {
-        color: #52606d;
         font-weight: 500;
+        color: var(--wc-muted);
         font-size: 0.9rem;
         white-space: nowrap;
         width: 1%;
-      }
-      td.value {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        overflow-wrap: anywhere;
       }
       td.copy {
         width: 1%;
         white-space: nowrap;
       }
-      td.copy button {
-        font: inherit;
-        font-size: 0.8rem;
-        padding: 3px 10px;
-        border: 1px solid #e3e8ee;
-        border-radius: 4px;
-        background: #f8fafc;
-        color: #3e4c59;
-        cursor: pointer;
-      }
-      td.copy button:hover {
-        border-color: #007bff;
-        color: #0056b3;
-      }
-      .footnote {
-        color: #6d7f97;
-        font-size: 0.8rem;
-        margin-top: 2rem;
-      }
-      code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      td.copy .wc-btn-sm {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.8rem;
+        border-width: 3px;
+        border-image: url("/warcraftcn/assets/button-bg-sm.webp") 16 fill / 3px stretch;
       }
       /* Stack each result row into label / value / copy so the page never
          scrolls horizontally on phones. Desktop layout is untouched. */
@@ -182,7 +97,8 @@
           display: block;
         }
         tr {
-          border: 1px solid #e3e8ee;
+          border: 1px solid var(--wc-border);
+          background: hsl(35 14% 9% / 0.7);
           border-radius: 6px;
           padding: 8px 12px;
           margin-bottom: 8px;
@@ -202,8 +118,8 @@
     </style>
     <script src="/analytics.js" defer></script>
   </head>
-  <body>
-    <a class="home" href="/" aria-label="Toolbox home" title="Toolbox home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg></a>
+  <body class="wc-page wc-human-cursor">
+    <a class="wc-home" href="/" aria-label="Toolbox home" title="Toolbox home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg></a>
     <h1>IP &harr; Hex Converter</h1>
     <p>
       Paste an IPv4 or IPv6 address, a hex string, or a decimal integer — the
@@ -211,9 +127,10 @@
       Everything runs in your browser; nothing is sent anywhere.
     </p>
 
-    <label for="input">IP address, hex, or decimal</label>
+    <label class="wc-label" for="input">IP address, hex, or decimal</label>
     <input
       id="input"
+      class="wc-input"
       type="text"
       spellcheck="false"
       autocomplete="off"
@@ -237,8 +154,8 @@
       <div class="detected" id="detected"></div>
       <div class="reading" id="reading" hidden>
         <span>read as</span>
-        <button type="button" data-reading="hex" aria-pressed="false">hex</button>
-        <button type="button" data-reading="decimal" aria-pressed="false">decimal</button>
+        <button type="button" class="wc-btn-sm" data-reading="hex" aria-pressed="false">hex</button>
+        <button type="button" class="wc-btn-sm" data-reading="decimal" aria-pressed="false">decimal</button>
       </div>
       <table>
         <tbody id="rows"></tbody>

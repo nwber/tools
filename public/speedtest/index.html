@@ -4,71 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Speed Test</title>
+    <link rel="stylesheet" href="/warcraftcn/warcraft.css" />
+    <link rel="stylesheet" href="/warcraftcn/wc.css" />
     <style>
       body {
-        font-family:
-          system-ui,
-          -apple-system,
-          sans-serif;
         max-width: 760px;
         margin: 0 auto;
         padding: 20px;
-        line-height: 1.6;
-        color: #1f2933;
-      }
-      h1 {
-        color: #333;
-        border-bottom: 2px solid #e9ecef;
-        padding-bottom: 10px;
-      }
-      .home {
-        display: inline-block;
-        margin: 0 0 4px -8px;
-        padding: 8px;
-        color: #52606d;
-        line-height: 0;
-      }
-      .home:hover {
-        color: #007bff;
-      }
-      .home svg {
-        width: 22px;
-        height: 22px;
-        fill: currentColor;
-      }
-      button {
-        background: #007bff;
-        color: white;
-        padding: 12px 28px;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
-        font: inherit;
-        font-weight: 600;
-      }
-      button:hover:not(:disabled) {
-        background: #0056b3;
-      }
-      button:disabled {
-        opacity: 0.5;
-        cursor: default;
-      }
-      .client {
-        color: #52606d;
-        font-size: 0.9rem;
-        margin: 8px 0 16px;
       }
       .phase {
-        border: 1px solid #e3e8ee;
+        border: 1px solid var(--wc-border);
+        background: hsl(35 14% 9% / 0.7);
         border-radius: 6px;
         padding: 12px 14px;
         margin: 10px 0;
       }
       .phase.active {
-        border-color: #007bff;
+        border-color: hsl(45 80% 45%);
+        box-shadow: 0 0 10px hsl(45 100% 55% / 0.25);
       }
       .phase.done {
-        border-color: #28a745;
+        border-color: hsl(140 40% 40%);
+        box-shadow: 0 0 8px hsl(140 50% 45% / 0.2);
       }
       .phase-head {
         display: flex;
@@ -76,46 +33,31 @@
         gap: 12px;
       }
       .phase-name {
-        font-weight: 600;
+        font-family: "Cinzel", serif;
+        font-weight: 500;
+        letter-spacing: 0.5px;
       }
       .phase-status,
       .phase-live {
-        color: #6d7f97;
+        color: var(--wc-muted);
         font-size: 0.85rem;
       }
       .phase-result {
         font-size: 1.15rem;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
+        color: var(--wc-gold-text);
         margin-top: 4px;
-      }
-      .bar {
-        height: 6px;
-        background: #eef2f7;
-        border-radius: 3px;
-        margin-top: 8px;
-        overflow: hidden;
-      }
-      .bar > div {
-        height: 100%;
-        width: 0;
-        background: #007bff;
-        transition: width 0.2s;
       }
       .summary {
         margin-top: 14px;
-        color: #52606d;
-      }
-      .footnote {
-        color: #6d7f97;
-        font-size: 0.8rem;
-        margin-top: 2rem;
+        color: var(--wc-muted);
       }
     </style>
     <script src="/analytics.js" defer></script>
   </head>
-  <body>
-    <a class="home" href="/" aria-label="Toolbox home" title="Toolbox home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg></a>
+  <body class="wc-page wc-human-cursor">
+    <a class="wc-home" href="/" aria-label="Toolbox home" title="Toolbox home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg></a>
     <h1>Speed Test</h1>
     <p>
       Measures latency (ping + jitter), download (6 parallel streams), and
@@ -123,7 +65,7 @@
       served from the Cloudflare location nearest you.
     </p>
     <div class="client" id="client">loading client info…</div>
-    <button id="run">Run test</button>
+    <button id="run" class="wc-btn">Run test</button>
     <div class="summary" id="summary"></div>
 
     <div class="phase" id="phase-ping">
