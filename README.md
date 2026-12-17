@@ -26,6 +26,7 @@ public/s3/              the S3 cost calculator page
 public/aws-latency/     the AWS region latency page
 public/ip-hex/          the IP ↔ hex converter page
 public/speedtest/       the speed test page
+public/warcraftcn/      the design system: warcraftcn-ui vendored as static CSS + assets, plus the plain-CSS component layer the pages use (see public/warcraftcn/README.md)
 public/data/            shared datasets (ebs-pricing.json, ec2-burst-spec.json, s3-pricing.json, aws-regions.json)
 scripts/                committed generators (generate-burst-spec.mjs, generate-s3-pricing.mjs, generate-aws-regions.mjs, generate-analytics.mjs)
 tests/                  vitest tests (pure modules, handler, client math)
@@ -157,6 +158,11 @@ gh secret set CLOUDFLARE_ACCOUNT_ID  --repo nwber/tools
   validates the date against UTC and rejects "future" dates).
 - Pages stay phone-friendly: wide tables reflow into stacked cards and nothing
   scrolls horizontally (verified down to 320px).
+- Design components come from [warcraftcn-ui](https://github.com/TheOrcDev/warcraftcn-ui),
+  vendored into `public/warcraftcn/` and written out as plain CSS (`wc.css`)
+  so the pages stay zero-build; theming is the neutral (default faction)
+  palette and the site-wide cursor is the human gauntlet. Re-vendor via
+  `public/warcraftcn/README.md`.
 
 ## TODO
 

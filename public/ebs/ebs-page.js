@@ -49,20 +49,19 @@ function initVolumeTypes() {
   const dropdown = document.getElementById("volumeTypesDropdown");
   Object.entries(pricing.volumeTypes).forEach(([type, volume]) => {
     const entry = document.createElement("div");
-    entry.style.padding = "8px";
-    entry.style.cursor = "pointer";
-    entry.style.borderBottom = "1px solid #eee";
+    // Themed via the vendored warcraftcn menu classes (wc.css); the old
+    // light-theme colors were inline styles here.
+    entry.className = "wc-menu-option";
     entry.textContent = volume.name;
-    if (selected.has(type)) entry.style.background = "#f0f8ff";
+    entry.classList.toggle("selected", selected.has(type));
     entry.addEventListener("click", function (event) {
       event.stopPropagation();
       if (selected.has(type)) {
         selected.delete(type);
-        entry.style.background = "white";
       } else {
         selected.add(type);
-        entry.style.background = "#f0f8ff";
       }
+      entry.classList.toggle("selected", selected.has(type));
       updateInput();
       calculate();
     });
@@ -124,12 +123,9 @@ function calculate() {
 
   rows.forEach((row) => {
     const tr = document.createElement("tr");
-    if (!row.meets) {
-      tr.style.opacity = "0.5";
-      tr.style.background = "#f8f9fa";
-    } else {
-      tr.style.background = "white";
-    }
+    // Does-not-meet rows are dimmed via the wc-dim class (dark-theme
+    // equivalent of the old inline opacity/background).
+    tr.classList.toggle("wc-dim", !row.meets);
     const cell = (value, label) =>
       value === null
         ? `<td class="error" data-label="${label}">ERROR</td>`

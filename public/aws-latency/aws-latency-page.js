@@ -50,8 +50,10 @@ function buildGroups() {
   const fieldset = $("groups");
   for (const group of dataset.groups) {
     const label = document.createElement("label");
+    label.className = "wc-check"; // warcraftcn checkbox recipe (wc.css)
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
+    checkbox.className = "wc-checkbox wc-checkbox-sm";
     checkbox.checked = DEFAULT_GROUPS.includes(group.id);
     checkbox.dataset.group = group.id;
     groupChecks.set(group.id, checkbox);
